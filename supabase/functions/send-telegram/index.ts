@@ -1,7 +1,7 @@
 // Telegram bot handler for order submissions
 
-const TELEGRAM_BOT_TOKEN = Deno.env.get('TELEGRAM_BOT_TOKEN');
-const TELEGRAM_CHAT_ID = Deno.env.get('TELEGRAM_CHAT_ID');
+const TELEGRAM_BOT_TOKEN = Deno.env.get('BOT_TOKEN') ?? Deno.env.get('TELEGRAM_BOT_TOKEN');
+const TELEGRAM_CHAT_ID = Deno.env.get('CHAT_ID') ?? Deno.env.get('TELEGRAM_CHAT_ID');
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -40,11 +40,11 @@ Deno.serve(async (req) => {
     }
 
     const urgentTag = urgent ? '🚨 СРОЧНО' : '📋';
-    const addressLine = address ? `\n📍 Адрес: ${address}` : '';
+    const addressLine = address ? `\n📍 Адрес или город: ${address}` : '';
     
     const message = `${urgentTag} Новая заявка!\n\n` +
       `👤 Имя: ${name}\n` +
-      `📞 Телефон: ${phone}\n` +
+      `🧾 Контакт: ${phone}\n` +
       `🔧 Проблема: ${problem}${addressLine}\n` +
       `⏰ Срочность: ${urgent ? 'ДА (доплата 30%)' : 'Обычная'}\n\n` +
       `📅 Время заявки: ${new Date().toLocaleString('ru-RU')}`;

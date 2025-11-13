@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Phone } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { Button } from "./ui/button";
 
 const FloatingCallButton = () => {
@@ -7,7 +7,7 @@ const FloatingCallButton = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsVisible(window.scrollY > 300);
+      setIsVisible(window.scrollY > 280);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -16,14 +16,16 @@ const FloatingCallButton = () => {
   if (!isVisible) return null;
 
   return (
-    <a href="tel:+74951234567">
-      <Button
-        size="lg"
-        className="fixed bottom-24 right-4 md:bottom-6 rounded-full w-14 h-14 bg-gradient-secondary shadow-xl hover:scale-110 transition-transform z-40"
-      >
-        <Phone className="w-6 h-6" />
-      </Button>
-    </a>
+    <Button
+      asChild
+      size="lg"
+      className="hidden md:flex fixed bottom-10 right-8 z-40 h-16 w-16 items-center justify-center rounded-full bg-gradient-primary text-primary-foreground shadow-[0_25px_35px_-15px_rgba(255,136,62,0.55)] transition hover:-translate-y-1 hover:shadow-[0_30px_45px_-18px_rgba(255,136,62,0.65)]"
+      aria-label="Открыть чат в Telegram"
+    >
+      <a href="https://t.me/ryadom_master" target="_blank" rel="noopener noreferrer">
+        <MessageCircle className="h-6 w-6" />
+      </a>
+    </Button>
   );
 };
 
